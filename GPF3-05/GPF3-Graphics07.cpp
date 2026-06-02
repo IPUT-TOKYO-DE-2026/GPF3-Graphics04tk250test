@@ -30,18 +30,20 @@ void drawFilledCircle(unsigned char* buff, int width, int height, int radius, in
 int centerX;
 int centerY;
 int radius;
+int green;
 
 void FrameBufferEmulator::initUser()
 {
 	centerX = width / 2;  // Xの中心座標
 	centerY = height / 2; // Yの中心座標
 	radius = 100; // 半径
+	green = 200; // 緑色の値
 }
 
 void FrameBufferEmulator::drawUser(unsigned char* buff, int mode, int keyLevel, int keyTrigger)
 {
 
-	unsigned char color[3] = { 10, 200, 0 }; // B, G, R
+	unsigned char color[3] = { 10, green, 0 }; // B, G, R
 
 	switch (keyTrigger)
 	{
@@ -51,6 +53,14 @@ void FrameBufferEmulator::drawUser(unsigned char* buff, int mode, int keyLevel, 
 
 	case SDLK_DOWN: // 下矢印キーが押されたら
 		radius--;   // 半径を小さくする
+		break;
+
+	case SDLK_RIGHT: // 右矢印キーが押されたら
+		green++;     // 緑色の値を増やす
+		break;
+
+	case SDLK_LEFT: // 左矢印キーが押されたら
+		green--;    // 緑色の値を減らす
 		break;
 
 	default:
