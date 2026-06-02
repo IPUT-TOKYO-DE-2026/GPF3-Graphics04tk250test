@@ -45,7 +45,7 @@ void FrameBufferEmulator::drawUser(unsigned char* buff, int mode, int keyLevel, 
 
 	unsigned char color[3] = { 10, green, 0 }; // B, G, R
 
-	switch (keyTrigger)
+	switch (keyLevel)
 	{
 	case SDLK_UP: // 上矢印キーが押されたら
 		radius++; // 半径を大きくする
